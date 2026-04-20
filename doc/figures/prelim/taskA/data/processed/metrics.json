@@ -1,0 +1,16 @@
+{
+  "all_genes": {
+    "k": 5,
+    "observed_fraction": 0.04746136865342163,
+    "perm_mean_fraction": 0.042725165562913905,
+    "perm_sd_fraction": 0.026964034256044822,
+    "p_value": 0.3436563436563437
+  },
+  "named_function_genes": {
+    "k": 5,
+    "observed_fraction": 0.3609271523178808,
+    "perm_mean_fraction": 0.20519867549668874,
+    "perm_sd_fraction": 0.07878521864796045,
+    "p_value": 0.04195804195804196
+  }
+}

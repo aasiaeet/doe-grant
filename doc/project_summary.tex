@@ -1,0 +1,41 @@
+% =============================================================================
+% DOE Genesis Mission Phase I — Project Summary / Abstract
+% =============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[scaled=0.94]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage[colorlinks=true, citecolor=blue!60!black, linkcolor=blue!60!black, urlcolor=blue!60!black, breaklinks=true]{hyperref}
+\pagestyle{empty}
+\setlength{\parskip}{1.4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{0.96}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries From Microbial Dark Matter to Causal Metabolite Control Points\\ in DOE Rhizosphere Systems\par}
+\vspace{2pt}
+{\small Application Stage: Phase I \quad RFA: DE-FOA-0003612 \quad Focus Area: 2-C (BER) --- Predictive Engineering of Microbial Communities}
+\end{center}
+
+\textbf{Lead PI:} Siyuan Ma, Ph.D.\ --- Department of Biostatistics, VUMC \\
+\textbf{Co-PI:} Amir Asiaee, Ph.D.\ --- Department of Biostatistics, VUMC \\
+\textbf{Partner:} Christopher S.\ Henry, Ph.D.\ --- Argonne National Laboratory (KBase / ModelSEED)
+
+\vspace{0.2em}\hrule\vspace{0.3em}
+
+\textbf{Vision.} Predictive engineering of microbial communities requires moving from correlational microbiome--metabolome models to \emph{causal}, \emph{uncertainty-calibrated}, \emph{generalizable} predictions of how microbial gene content governs community chemistry --- the capability DOE calls for in Focus Area 2-C when it asks for ``causal control points'' and ``reasoning about long causal chains under uncertainty.'' Current AI fails on three fronts: it discards microbial dark matter (genes without KEGG/Pfam annotation, the majority of environmental metagenomes), it learns correlational predictors that do not transfer across host genotype, site, or ecosystem, and it produces no principled uncertainty for downstream experimental decisions. We propose a three-layer framework that fuses function-aware sequence representations of \emph{dark matter}, foundation-model prediction, and a causal-identification + conformal-uncertainty layer tailored to DOE multi-environment rhizosphere data.
+
+\textbf{Scientific and applied energy initiatives.} The framework is benchmarked on DOE-native public data. Primary training: Bio-Scales \emph{Populus} (NMDC \texttt{nmdc:sty-11-r2h77870}; 27 host genotypes $\times$ 2 Oregon field sites; 318 metagenomes with paired transcriptomes and metabolomes). External transfer test: WHONDRS / River Corridor sediments. Supporting breadth: switchgrass nutrient--moisture, EMERGE peatland thaw, EMP500. Target metabolite classes are drawn from DOE missions: nitrogen-cycling and phytohormone modules (feedstock productivity; Haber--Bosch replacement); siderophore modules (iron bioavailability on marginal soils); DOM and carbon-turnover modules (soil carbon storage). Phase II will extend the Phase~I computational framework into EcoFAB-2.0 controlled-environment validation, $^{15}$N isotope-tracer experiments, and field trials on DOE bioenergy common gardens.
+
+\textbf{Why AI, and why this AI.} Protein language models (ESM2) embed every predicted microbial gene, including unannotated dark matter, in a function-aware space, so dark-matter genes enter downstream prediction as first-class features. Tabular foundation models (TabPFN v2) deliver competitive in-context prediction at the $n\!\sim\!100$--$1000$ scale of environmental studies. Invariant causal prediction and debiased ML, applied across the natural genotype-by-environment factorial of Bio-Scales, separate stable candidate causal drivers from environment-specific associations. Selective conformal inference produces prediction intervals whose coverage remains valid under the compositional interventions a synthetic-community design would induce.
+
+\textbf{AI advantage and go/no-go.} We evaluate against MelonnPan and MiMeNet on progressively harder generalization regimes. Phase~I go/no-go at month 6 requires, on a pre-registered Bio-Scales leave-site-out test: (i)~$\Delta\rho \geq 0.05$ absolute Spearman lift over the strongest baseline with paired-bootstrap $p<0.05$; (ii)~$\geq\!0.05$ absolute lift from ESM2 dark-matter features over KEGG/Pfam alone; (iii)~$\geq\!10$ invariant, stable candidate control points via ICP across the full genotype$\times$site grid. Argonne/KBase partner C.~Henry provides independent ModelSEED community metabolic models for mechanistic triangulation.
+
+\textbf{Integration with Genesis Mission infrastructure.} We do \emph{not} train a new foundation model. We compose existing components (ESM2, TabPFN, optionally GenomeOcean) and add the layer DOE's OPAL and GenomeOcean programs do not: causal identification, distribution-shift-robust prediction, and calibrated interventional uncertainty. Benchmark, models, and workflow are open-source and KBase-compatible, seeding Genesis Mission efforts.
+
+\end{document}

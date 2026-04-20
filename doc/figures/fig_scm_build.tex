@@ -1,0 +1,12 @@
+% Standalone build file for the SCM diagram.
+% Produces figures/fig_scm.pdf which is then included in proposal.tex.
+\documentclass[border=4pt, tikz]{standalone}
+\usepackage[scaled=0.94]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc, shapes.geometric, fit, backgrounds}
+\begin{document}
+\input{fig_scm.tex}
+\end{document}

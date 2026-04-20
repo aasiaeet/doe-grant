@@ -1,0 +1,207 @@
+\textbf{SPECIFIC AIMS}
+
+Soil is Earth\textquotesingle s largest terrestrial reservoir of reduced
+carbon and the chemical substrate on which food, fiber, and bioenergy
+production ultimately depend. The microbial communities that inhabit
+this substrate, together with the small molecules they produce,
+transform, and exchange with plant roots, collectively govern plant
+productivity, nutrient cycling, and soil carbon storage. Indeed,
+existing research indicates that 30-75\% of detectable rhizosphere
+metabolite features are microbially produced or
+modified\textsuperscript{1--3}, and microbially conditioned metabolites
+have concrete consequences for plant phenotypes.\textsuperscript{4,5}
+Understanding and engineering this microbiome--metabolome interface is
+therefore a critical goal in environmental science and central to
+multiple DOE missions.
+
+For \emph{sustainable production of biofuels, biochemicals, and
+bioproducts}, microbially conditioned rhizosphere chemistry
+(phytohormones, siderophores, ACC-deaminase substrates, biologically
+fixed N) is a dominant determinant of bioenergy feedstock
+yield\textsuperscript{6,7}, supporting the ambitious biomass supply goal
+projected by the DOE Billion-Ton Report.\textsuperscript{8} For
+\emph{enhanced plant health and reduced agricultural fossil-input
+dependence}, biologically fixed N and microbially solubilized P are
+critical, carbon-neutral alternatives to Haber-Bosch and imported
+phosphate that scale with crop growth.\textsuperscript{9,10} For
+\emph{carbon management}, microbial products drive the persistence of
+soil organic matter, and microbial carbon-use efficiency is a major
+determinant of global soil C storage.\textsuperscript{11} Accurate
+quantitative modeling of these microbial-metabolite circuits therefore
+advances two DOE priorities: mechanistically, resolving how genetic
+variation and environmental dynamics determine community function; and
+translationally, enabling \emph{in silico} prediction and screening that
+nominate high-leverage intervention targets for bioenergy feedstocks,
+biomanufacturing, resource extraction, and plant health on DOE-relevant
+soils
+
+However, the ability to profile and predict whole-community microbial
+configurations that are conducive to desirable metabolite production in
+soil remains severely limited. Two obstacles have prohibited efforts.
+First, paired metagenomics and metabolomics studies in the rhizosphere
+remain small, while the best available computational models were
+typically developed on human-gut datasets an order of magnitude
+larger.\textsuperscript{12,13} Second, soil metagenomes encode enormous
+functional diversity, with a large fraction of microbial genes lacking
+homologs in reference catalogs and without assigned KEGG, Pfam, or EC
+annotations (typically referred to as microbial ``dark
+matter'').\textsuperscript{14} Existing microbiome-metabolome modeling
+therefore operates either at the pathway level, where unannotated genes
+are discarded entirely, or at the taxon level, which collapses
+within-taxon functional variation and limits mechanistic
+interpretability. As such, existing research has generated correlative
+associations but limited field-reproducible inoculation
+findings,\textsuperscript{15} with single-strain predictions often
+missing the community-level chemistry that actually drives
+phenotype.\textsuperscript{16} Three recent advances now converge to
+address these issues. First, broad accumulation of paired environmental
+multi-omics datasets (including DOE-participating initiatives such as
+Bio-Scales \emph{Populus}\textsuperscript{17}, EMERGE
+peatland,\textsuperscript{18} switchgrass\textsuperscript{19}, and the
+global EMP500\textsuperscript{20}) now provides rich supervision sources
+that did not exist five years ago. Second, pretrained "tabular"
+foundation models now deliver transferable in-context predictors that
+can be fine-tuned at the sample sizes environmental studies actually
+produce.\textsuperscript{21} Third, genomic and protein language models
+now embed microbial genes by biological function directly from sequence
+without requiring annotations\textsuperscript{22}, providing feature
+engineering options that incorporate microbial dark-matter genes into
+comprehensive community-level functional predictors. The
+\emph{\ul{central hypothesis}} of our proposal is that \emph{coupling
+these data-scale and AI-modeling advances will enable the first
+predictive framework for rhizosphere microbiome-to-metabolome
+relationships that transfers across soil environments and supports
+rational synthetic-community design for DOE bioenergy feedstocks}
+
+\textbf{Aim 1. Fine-tune a function-aware foundation model for
+environmental microbiome-metabolome prediction.} We will compile public
+multi-omics data across diverse rhizosphere and environmental
+conditions\textsuperscript{17--20}, totaling XXX paired samples across
+XXX studies, to serve as training and evaluation data. We will extend
+and finetune TabPFN v2/v2.5\textsuperscript{21} so that each microbial
+gene feature is represented by its protein-language-model embedding
+(ESM2\textsuperscript{22}), pretrained across the full observed protein
+space and therefore informative even for unannotated genes. Model
+performance will be benchmarked on held-out data against
+state-of-the-art baselines\textsuperscript{12,13}, and against ablated
+versions of our model that remove the PLM-embedding input.
+
+\textbf{Aim 2. Apply our trained model to nominate synthetic-community
+configurations predicted to reshape target rhizosphere chemistry in DOE
+bioenergy feedstocks.} Using the fine-tuned predictor as an \emph{in
+silico} screen over publicly available bioenergy-feedstock isolate
+collections, we will prioritize community configurations predicted to
+shift concentrations of causally validated, phenotype-linked metabolites
+--- for example, N₂-fixation signatures in switchgrass and
+\emph{Miscanthus}, abiotic-stress-resilience metabolites in sorghum, and
+Fe-nutrition and phenolic-catabolism configurations in \emph{Populus}.
+Top-ranked candidates will be forwarded for prospective validation in
+Phase II via controlled-environment systems\textsuperscript{23} and
+field deployment.
+
+\emph{This Phase I proposal directly addresses the DOE Genesis Mission's
+\ul{Focus Area 2-C (Predictive Engineering of Microbial Communities}),
+with secondary relevance to \ul{2-B (Genotype to Phenotype)}}, by
+delivering an open AI framework that elucidates the function of genetic
+dark matter in soil metagenomes, predicts community-level metabolite
+output, and nominates synthetic communities for bioenergy,
+biomanufacturing, and plant-health applications. \emph{Phase I is scoped
+as purely computational,} with \ul{feasibility} established by
+public-domain multi-omics data and pretrained computational components.
+To ground the computational framework in biological and field relevance,
+the project will be executed in partnership between Vanderbilt
+University and {[}PARTNER LAB{]}. Demonstrated computational accuracy in
+Phase I will anchor a Phase II proposal that extends the framework into
+controlled-environment validation, prospective field trials,
+isotope-tracer validation, and integration with DOE feedstock deployment
+pipelines, achieving AI-predicted community designs and
+field-reproducible inoculants.
+
+\textbf{REFERENCES}
+
+1. Korenblum, E. \emph{et al.} Rhizosphere microbiome mediates systemic
+root metabolite exudation by root-to-root signaling. \emph{Proc Natl
+Acad Sci U S A} \textbf{117}, 3874--3883 (2020).
+
+2. Fracchia, F. \emph{et al.} Microbial colonisation rewires the
+composition and content of poplar root exudates, root and shoot
+metabolomes. \emph{Microbiome} \textbf{12}, 173 (2024).
+
+3. McLaughlin, S., Zhalnina, K., Kosina, S., Northen, T. R. \& Sasse, J.
+The core metabolome and root exudation dynamics of three
+phylogenetically distinct plant species. \emph{Nat Commun} \textbf{14},
+1649 (2023).
+
+4. Wu, J. \emph{et al.} Flavones enrich rhizosphere Pseudomonas to
+enhance nitrogen utilization and secondary root growth in Populus.
+\emph{Nat Commun} \textbf{16}, 1461 (2025).
+
+5. Yang, Z. \emph{et al.} Streptomyces alleviate abiotic stress in plant
+by producing pteridic acids. \emph{Nat Commun} \textbf{14}, 7398 (2023).
+
+6. Compant, S. \emph{et al.} Harnessing the plant microbiome for
+sustainable crop production. \emph{Nat Rev Microbiol} \textbf{23}, 9--23
+(2025).
+
+7. Orozco-Mosqueda, M. D. C., Santoyo, G. \& Glick, B. R. Recent
+Advances in the Bacterial Phytohormone Modulation of Plant Growth.
+\emph{Plants (Basel)} \textbf{12}, 606 (2023).
+
+8. BETO: Billion-Ton 2023.
+https://www.energy.gov/eere/bioenergy/2023-billion-ton-report-assessment-us-renewable-carbon-resources.
+
+9. Jhu, M.-Y. \& Oldroyd, G. E. D. Dancing to a different tune, can we
+switch from chemical to biological nitrogen fixation for sustainable
+food security? \emph{PLoS Biol} \textbf{21}, e3001982 (2023).
+
+10. Schalk, I. J. Bacterial siderophores: diversity, uptake pathways and
+applications. \emph{Nat Rev Microbiol} \textbf{23}, 24--40 (2025).
+
+11. Tao, F. \emph{et al.} Microbial carbon use efficiency promotes
+global soil carbon storage. \emph{Nature} \textbf{618}, 981--985 (2023).
+
+12. Reiman, D., Layden, B. T. \& Dai, Y. MiMeNet: Exploring
+microbiome-metabolome relationships using neural networks. \emph{PLoS
+Comput Biol} \textbf{17}, e1009021 (2021).
+
+13. Mallick, H. \emph{et al.} Predictive metabolomic profiling of
+microbial communities using amplicon or metagenomic sequences. \emph{Nat
+Commun} \textbf{10}, 3136 (2019).
+
+14. Bahram, M. \emph{et al.} Structure and function of the global
+topsoil microbiome. \emph{Nature} \textbf{560}, 233--237 (2018).
+
+15. Li, C. \emph{et al.} Meta-analysis reveals the effects of microbial
+inoculants on the biomass and diversity of soil microbial communities.
+\emph{Nat Ecol Evol} \textbf{8}, 1270--1284 (2024).
+
+16. Getzke, F. \emph{et al.} Cofunctioning of bacterial exometabolites
+drives root microbiota establishment. \emph{Proc Natl Acad Sci U S A}
+\textbf{120}, e2221508120 (2023).
+
+17. Schadt, C. \emph{et al.} An integrated metagenomic, metabolomic and
+transcriptomic survey of Populus across genotypes and environments.
+\emph{Sci Data} \textbf{11}, 339 (2024).
+
+18. Freire-Zapata, V. \emph{et al.} Microbiome-metabolite linkages drive
+greenhouse gas dynamics over a permafrost thaw gradient. \emph{Nat
+Microbiol} \textbf{9}, 2892--2908 (2024).
+
+19. Baker, N. R. \emph{et al.} Nutrient and moisture limitations reveal
+keystone metabolites linking rhizosphere metabolomes and microbiomes.
+\emph{Proc Natl Acad Sci U S A} \textbf{121}, e2303439121 (2024).
+
+20. Shaffer, J. P. \emph{et al.} Standardized multi-omics of Earth's
+microbiomes reveals microbial and metabolite diversity. \emph{Nat
+Microbiol} \textbf{7}, 2128--2150 (2022).
+
+21. Hollmann, N. \emph{et al.} Accurate predictions on small data with a
+tabular foundation model. \emph{Nature} \textbf{637}, 319--326 (2025).
+
+22. Lin, Z. \emph{et al.} Evolutionary-scale prediction of atomic-level
+protein structure with a language model. \emph{Science} \textbf{379},
+1123--1130 (2023).
+
+23. Novak, V. \emph{et al.} Reproducible growth of Brachypodium in
+EcoFAB 2.0 reveals that nitrogen form and starvation modulate root
+exudation. \emph{Sci Adv} \textbf{10}, eadg7888.

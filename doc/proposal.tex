@@ -1,0 +1,293 @@
+% =============================================================================
+% DOE Genesis Mission Phase I — Project Narrative
+% RFA: DE-FOA-0003612
+% Focus Area 2-C: Predictive Engineering of Microbial Communities
+% Title: From Microbial Dark Matter to Causal Metabolite Control Points
+%        in DOE Rhizosphere Systems
+% Lead PI: Siyuan Ma (VUMC) | Co-PI: Amir Asiaee (VUMC)
+% Both in Department of Biostatistics, Vanderbilt University Medical Center.
+%
+% FOA FORMAT REQUIREMENTS:
+%   Paper: 8.5 x 11 in; margins: 1 in all sides; body >= 11 pt.
+%   Project Narrative: 5 pages MAX (includes figures, tables, captions).
+%   References, title page, appendices do NOT count against the 5-page limit.
+%   Single machine-readable PDF.
+% =============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[scaled=0.94]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc, shapes.geometric, fit, backgrounds}
+\usepackage{pgfgantt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress,super]{natbib}
+\renewcommand{\citenumfont}[1]{#1}
+\renewcommand{\bibnumfmt}[1]{#1.}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage[font=footnotesize,labelfont=bf,skip=2pt]{caption}
+\usepackage[colorlinks=true, citecolor=blue!60!black, linkcolor=blue!60!black, urlcolor=blue!60!black, breaklinks=true]{hyperref}
+\titleformat*{\section}{\normalsize\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries\itshape}
+\titlespacing{\section}{0pt}{5pt}{2pt}
+\titlespacing{\subsection}{0pt}{3pt}{1pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{0.98}
+
+\pagestyle{plain}
+
+\begin{document}
+
+% =============================================================================
+% TITLE PAGE (does NOT count against 5-page narrative limit)
+% =============================================================================
+\begin{titlepage}
+\begin{center}
+{\large\bfseries DOE Genesis Mission Phase I: Project Narrative\par}
+\vspace{0.5em}
+{\bfseries RFA:} DE-FOA-0003612 \quad {\bfseries Application Stage:} Phase I \\[2pt]
+{\bfseries Focus Area:} 2-C. Predictive Engineering of Microbial Communities \\[1em]
+
+{\Large\bfseries From Microbial Dark Matter to Causal\\ Metabolite Control Points in DOE Rhizosphere Systems\par}
+\end{center}
+\vspace{1em}
+
+\noindent\textbf{Lead Applicant Institution:} Vanderbilt University Medical Center (VUMC) \\
+\textbf{Street Address:} 2525 West End Avenue, Suite 600, Nashville, TN 37203 \\
+\textbf{Postal:} Nashville, TN 37203 \\[4pt]
+\textbf{Principal Investigator:} Siyuan Ma, Ph.D. \\
+\textbf{Department:} Biostatistics, VUMC \\
+\textbf{Phone:} \textit{TBD} \quad \textbf{Email:} \textit{siyuan.ma@vumc.org (TBD)} \\[4pt]
+\textbf{Co-PI:} Amir Asiaee, Ph.D.\ (Department of Biostatistics, VUMC) \\
+\textbf{Administrative Contact:} \textit{TBD (VUMC Office of Sponsored Research)} \\[6pt]
+
+\noindent\textbf{Senior / Key Personnel}\\
+\begin{tabular}{@{}l p{2.6in} l@{}}
+\toprule
+Name & Institution & Role \\
+\midrule
+Siyuan Ma
+                  & Vanderbilt University Medical Center \newline (Department of Biostatistics)
+                  & Lead PI; microbiome multi-omics \\
+Amir Asiaee
+                  & Vanderbilt University Medical Center \newline (Department of Biostatistics)
+                  & Co-PI; causal inference and machine learning \\
+Christopher S.\ Henry\textsuperscript{*}
+                  & Argonne National Laboratory \newline (KBase / ModelSEED)
+                  & Partner; metabolic modeling \\
+\bottomrule
+\end{tabular}\\
+\vspace{2pt}
+{\footnotesize \textsuperscript{*}Argonne National Laboratory satisfies the Phase~I Category~1 (DOE/NNSA Laboratory or Scientific User Facility) teaming requirement. A subaward is proposed at the level indicated below. See Appendix~7 for the Letter of Collaboration.}
+
+\vspace{1em}
+\noindent\textbf{Summary Budget (Phase I, 9 months; 1 July 2026 -- 31 March 2027)}\\
+\begin{tabular}{@{}lr@{}}
+\toprule
+Institution & Year 1 Budget (USD) \\
+\midrule
+Vanderbilt University Medical Center (lead)   & \textit{\$TBD} \\
+Argonne National Laboratory (subaward)        & \textit{\$20{,}000} \\
+\midrule
+\textbf{Total}                                & \textit{within \$500K--\$750K cap} \\
+\bottomrule
+\end{tabular}
+\end{titlepage}
+
+% =============================================================================
+% PROJECT NARRATIVE (5 pages MAX beginning here)
+% =============================================================================
+
+% =============================================================================
+% SIYUAN-REVIEW TODOs (for email handoff to Siyuan Ma):
+%   [S1] §1 "30--75% of rhizosphere metabolite features are microbially produced" -- from Siyuan's aims; confirm phrasing/refs.
+%   [S2] §1 "microbial carbon-use efficiency drives SOM persistence" -- confirm phrasing.
+%   [S3] §2 O1 TabPFN + ESM2 architecture -- Siyuan's original design; confirm feature-engineering details.
+%   [S4] §2 O3 "nominate synthetic-community configurations for DOE bioenergy feedstocks" -- Siyuan's Aim 2; confirm
+%        feedstock examples (switchgrass, Miscanthus, sorghum, Populus) match what he has concrete microbial-panel data for.
+%   [S5] §3 Stage 1: MetaPhlAn4 / KEGG-Pfam-COG / CLR pipeline -- Siyuan's compositional expertise; confirm tool versions.
+%   [S6] §3 Stage 2: TabPFN v2 fine-tuning, MelonnPan/MiMeNet baselines -- Siyuan's domain; confirm.
+%   [S7] §5 Data Sources: verify Bio-Scales / switchgrass / peatland / EMP500 sample counts and access methods.
+%   [S8] Appendix 5 Siyuan synergistic activities -- Siyuan should edit.
+%   [S9] Bib entries @ma2024multiomics, @ma2024strainsignatures -- verify full author lists and venues.
+% Comment lines with "SIYUAN-REVIEW" mark specific lines for his pass.
+% =============================================================================
+
+\section*{1. Background and Introduction}
+
+\textbf{The DOE mission problem.} Soil is Earth's largest terrestrial reservoir of reduced carbon and the chemical substrate on which food, fiber, and bioenergy production ultimately depend. The microbial communities that inhabit this substrate, together with the small molecules they produce, transform, and exchange with plant roots, collectively govern plant productivity, nutrient cycling, and soil carbon storage. Existing research indicates that 30\% to 75\% of detectable rhizosphere metabolite features are microbially produced or modified\citep{korenblum2020rhizosphere,fracchia2024microbial,mclaughlin2023core}, and microbially conditioned metabolites have concrete consequences for plant phenotypes\citep{wu2025flavones,yang2023streptomyces}. Understanding and engineering this microbiome-to-metabolome interface is therefore central to multiple DOE missions. Microbially conditioned rhizosphere chemistry (phytohormones, siderophores, ACC-deaminase substrates, biologically fixed nitrogen) is a dominant determinant of bioenergy-feedstock yield\citep{compant2025harnessing,orozco2023recent}, supporting the DOE Billion-Ton sustainable biomass target\citep{beto2023billionton}. Biologically fixed nitrogen (N) and microbially solubilized phosphorus (P) are carbon-neutral, scalable alternatives to industrial Haber--Bosch nitrogen and imported phosphate\citep{jhu2023dancing,schalk2025bacterial}. Microbial products, together with microbial carbon-use efficiency, drive the persistence of soil organic matter and are a major determinant of global soil carbon (C) storage\citep{tao2023microbial}. Predictive engineering of these microbe-to-metabolite circuits is the core of \emph{Focus Area~2-C: Predictive Engineering of Microbial Communities}.
+
+\textbf{Why current AI approaches are insufficient.} Two obstacles have blocked predictive control of rhizosphere function. \emph{First,} paired metagenomics and metabolomics studies in the rhizosphere remain small, while the best available computational models were developed on human-gut datasets an order of magnitude larger\citep{mallick2019predictive,reiman2021mimenet}. Those models (MelonnPan, a per-metabolite elastic net on gene families; MiMeNet, a multi-output neural network) learn a correlational $P(M\mid G)$ that does not transfer across host genotype, site, or community-composition intervention. Inoculation efforts built on association-level signals reproduce poorly in the field\citep{li2024metaanalysis}, and \emph{single-strain predictions} (predicting the effect of adding one bacterial species alone rather than modeling the emergent community response) routinely miss the community-level chemistry that drives phenotype\citep{getzke2023cofunctioning}. \emph{Second,} soil metagenomes encode enormous functional diversity, with a large fraction of microbial genes lacking homologs in reference catalogs and without assigned KEGG, Pfam, or EC annotations (``microbial dark matter'')\citep{bahram2018structure}. Existing microbiome-to-metabolome modeling therefore operates either at the pathway level, where unannotated genes are discarded entirely, or at the taxon level, which collapses within-taxon functional variation and limits mechanistic interpretability. Finally, no existing workflow distinguishes \emph{predictive} associations from \emph{candidate causal control points} whose effect is stable across environments, which is the capability the FOA calls out when it asks for models that ``identify causal control points'' and ``reason about long causal chains under uncertainty.''
+
+\textbf{Three converging opportunities make now the right moment.} (i)~Broad accumulation of paired environmental multi-omics now provides rich supervision that did not exist five years ago. NMDC hosts more than 10\,TB of harmonized environmental metagenomes, metatranscriptomes, metabolomes, and FTICR-MS natural-organic-matter characterizations\citep{woodcharlson2022nmdc}, and the 2024 Bio-Scales \emph{Populus} release provides 318 metagenomes, 98 plant transcriptomes, and paired metabolomics across 27 host genotypes in two field environments\citep{schadt2024populus}: a genotype-by-environment factorial unmatched by prior rhizosphere studies. DOE-participating initiatives EMERGE peatland\citep{freirezapata2024microbiome}, the switchgrass keystone-metabolite panel\citep{baker2024nutrient}, and EMP500\citep{shaffer2022standardized} extend this supervision across ecosystems. (ii)~Tabular foundation models such as TabPFN v2\citep{hollmann2025tabpfn} deliver competitive in-context prediction at the $n\!\sim\!100$ to $1000$ scale that environmental studies actually produce, where classical neural approaches underperform. (iii)~Protein language models such as ESM2\citep{lin2023esm} embed microbial genes by biological function directly from sequence without requiring annotations, providing feature-engineering options that incorporate dark-matter genes into community-level functional predictors. Our \emph{central hypothesis} is that coupling these data-scale and AI-modeling advances with a causal-identification layer will enable the first predictive framework for rhizosphere microbiome-to-metabolome relationships that transfers across soil environments, quantifies uncertainty under intervention, and supports rational synthetic-community design for DOE bioenergy feedstocks.
+
+\textbf{Our approach (Fig.~\ref{fig:arch}).} We compose three layers. \emph{Representation:} ESM2 protein embeddings render every microbial gene, annotated or dark-matter, as a function-aware feature vector. \emph{Prediction:} TabPFN v2, fine-tuned on the harmonized benchmark, predicts metabolite-module eigengenes from community features. \emph{Causal identification and uncertainty:} invariant causal prediction (ICP)\citep{peters2016invariant} across the natural genotype-by-site factorial, debiased machine learning\citep{chernozhukov2018double} for effect-size estimation, and selective conformal inference under intervention\citep{vovk2005algorithmic,asiaee2026conformal} yield ranked, uncertainty-calibrated \emph{candidate control points}. We benchmark explicitly against MelonnPan and MiMeNet and test generalization across host genotype, site, and ecosystem (Populus rhizosphere transferred to river-corridor sediment). Preliminary experiments (Fig.~\ref{fig:prelim}) establish feasibility on both axes: ESM2 embeddings of a Bio-Scales MAG place dark-matter genes near named-function neighbors with 76\% lift over shuffled baselines ($p{=}0.042$), and an ICP-style invariant screen on a genotype-by-environment synthetic benchmark achieves area-under-ROC of 0.998 versus 0.700 for Spearman correlation.
+
+\begin{figure}[h!]
+\centering
+\resizebox{0.95\linewidth}{!}{\input{figures/fig1_architecture.tex}}
+\caption{\textbf{Three-layer causal-predictive framework.} DOE multi-omics $\to$ function-aware features (including ESM2 embeddings for dark-matter genes) $\to$ TabPFN v2 predictor of metabolite modules $\to$ causal layer (ICP, Double ML, conformal under intervention) outputs uncertainty-calibrated, invariance-filtered control points. Argonne/KBase ModelSEED (C.\ Henry, partner) provides mechanistic triangulation.}
+\label{fig:arch}
+\end{figure}
+
+\section*{2. Project Objectives}
+
+The goal of this Phase~I is to establish, on public DOE multi-omics data, a computational framework that delivers a demonstrable \textbf{AI advantage} over state-of-the-art microbiome--metabolome models in three dimensions that matter for Focus Area~2-C: predictive accuracy in the presence of genetic dark matter; generalization under host-genotype and environmental shift; and principled identification of candidate causal control points with calibrated uncertainty.
+
+\begin{enumerate}[leftmargin=1.4em,topsep=1pt,itemsep=1pt]
+  \item[\textbf{O1.}] \textbf{Build a DOE-native rhizosphere benchmark and fine-tune a function-aware foundation model for microbiome--metabolome prediction} that incorporates microbial dark matter via protein-language-model embeddings. We compile public multi-omics data across diverse rhizosphere and environmental conditions: primary Bio-Scales \emph{Populus} (NMDC \texttt{nmdc:sty-11-r2h77870})\citep{schadt2024populus}, with supporting switchgrass\citep{baker2024nutrient}, EMERGE peatland\citep{freirezapata2024microbiome}, and EMP500\citep{shaffer2022standardized}, totaling several hundred paired samples. We extend and fine-tune TabPFN v2\citep{hollmann2025tabpfn} so that each microbial gene feature is represented by its ESM2 protein-language-model embedding\citep{lin2023esm} and is therefore informative even for unannotated genes. Benchmarked against MelonnPan\citep{mallick2019predictive} and MiMeNet\citep{reiman2021mimenet} with ESM2-ablated variants.
+  \item[\textbf{O2.}] \textbf{Identify and rank dark-matter--aware candidate causal control points} under perturbation, with calibrated uncertainty. Across the 27$\,\times\,$2 Bio-Scales genotype$\,\times\,$site grid, invariant causal prediction\citep{peters2016invariant} separates stable drivers from environment-specific associations; debiased ML\citep{chernozhukov2018double} estimates effect magnitudes with valid confidence intervals; selective conformal inference\citep{vovk2005algorithmic} yields prediction intervals whose coverage is maintained under the compositional interventions a synthetic-community design would induce. Controls target DOE-mission metabolite classes: N-cycling, phytohormone, siderophore, and carbon-turnover modules.
+  \item[\textbf{O3.}] \textbf{Apply the trained causal-predictive model to nominate synthetic-community configurations predicted to reshape target rhizosphere chemistry in DOE bioenergy feedstocks,} and test cross-ecosystem transfer. Using the fine-tuned predictor as an \emph{in silico} screen over publicly available bioenergy-feedstock isolate collections, we prioritize community configurations predicted to shift concentrations of causally filtered, phenotype-linked metabolites (e.g., N$_2$-fixation signatures in switchgrass and \emph{Miscanthus}, abiotic-stress metabolites in sorghum, Fe-nutrition and phenolic-catabolism configurations in \emph{Populus}). We test transfer to the WHONDRS / River Corridor sediment ecosystem and triangulate top data-driven calls against KBase/ModelSEED community metabolic models~\citep{henry2010highthroughput,arkin2018kbase} curated by C.~Henry (Argonne partner). Top-ranked candidates anchor Phase II prospective validation via controlled-environment systems\citep{novak2024brachypodium} and field deployment.
+\end{enumerate}
+
+These objectives collectively achieve the Phase~I deliverable: an open, reproducible benchmark and a causal-predictive workflow that pre-registers and tests AI advantage over correlation-only baselines on out-of-distribution metabolite prediction, provides valid prediction intervals under compositional intervention, and produces a prioritized, experimentally actionable catalogue of SynCom candidates and control points to anchor Phase~II.
+
+\section*{3. Proposed Research and Methods}
+
+\begin{wrapfigure}{r}{0.56\linewidth}
+\vspace{-6pt}
+\centering
+\includegraphics[width=\linewidth]{figures/fig_scm.pdf}
+\caption{\textbf{Variables of the causal model.} Predictors $X$ are per-sample microbial community features (taxa, annotated genes, ESM2 dark-matter embeddings). The red circle $T$ is one coordinate of $X$ being tested as a candidate causal driver. Targets $M$ are metabolite modules. $Z$ is observed context, $U$ latent, $E$ the genotype$\,\times\,$site environment indicator that drives ICP. Within-$X$ dependencies (microbial cross-feeding) are absorbed into the conditioning set; within-$M$ correlations are absorbed into WGCNA modules.}
+\label{fig:scm}
+\vspace{-4pt}
+\end{wrapfigure}
+\textbf{Notation (Fig.~\ref{fig:scm}).} For each sample $i$ in the benchmark, the observed variables are: \emph{community feature vector} $X_i\!\in\!\mathbb{R}^{d}$ (the concatenation of taxa or MAG relative abundances, KEGG/Pfam annotated gene-family abundances, and ESM2 embeddings of dark-matter ORFs; $d\!\sim\!10^3$--$10^4$; \textbf{the predictors}); \emph{metabolite-module eigengenes} $M_i\!\in\!\mathbb{R}^{q}$ ($q\!\sim\!20$--$50$ WGCNA-derived modules; \textbf{the target outcomes}); \emph{observed biological context} $Z_i$ (host genotype indicators, site, soil covariates; the nuisance variables that may confound $X$--$M$ relationships); \emph{environment indicator} $E_i\!\in\!\mathcal{E}$ taking one value per (genotype, site) cell (the natural-experiment stratum in ICP). When estimating the effect of a single candidate driver we write $T\in X$ for one coordinate of $X$ (e.g., a specific dark-matter gene module) and treat the remaining entries of $X$ as part of the observed confounder set. Latent unmeasured confounders (unmeasured environmental variables, uncultured taxa) are $U$. The causal target is the partial effect of $T$ on $M$, denoted $\theta$, holding all other community features and context fixed.
+
+\textbf{Stage 1: Benchmark and representation} (Months 1--3; Asiaee, Ma). We assemble a harmonized benchmark from NMDC and JGI resources. The core training set is Bio-Scales \emph{Populus} (318 metagenomes, 98 transcriptomes, paired metabolomics across 27 \emph{Populus trichocarpa} genotypes and two common-garden sites in Oregon)\citep{schadt2024populus}; supporting data from Baker \textit{et al.}\citep{baker2024nutrient} (switchgrass nutrient-by-moisture), EMERGE peatland\citep{freirezapata2024microbiome}, and EMP500\citep{shaffer2022standardized}. External transfer benchmark: River Corridor / WHONDRS sediments in NMDC. For each sample we construct three feature layers: (a) taxa and MAG relative abundance (MetaPhlAn4 plus binning-derived MAGs); (b) KEGG/Pfam/COG gene-family abundance; (c) \emph{dark-matter-aware} features built by running ESM2 (650M)\citep{lin2023esm} on predicted ORFs and aggregating per-sample via abundance-weighted mean embeddings of ORFs that lack KEGG/Pfam hits. Metabolite outputs are grouped into modules via WGCNA\citep{langfelder2008wgcna}. Module eigengenes are the prediction targets, which is both statistically honest (low $n/p$) and appropriate for FTICR-MS molecular-class data where individual-peak identification is not possible. \emph{Compositionality is handled} throughout via the centered log-ratio (CLR) transformation with Bayesian multiplicative zero-replacement\citep{gloor2017microbiome}: relative-abundance vectors lie on the simplex and can produce spurious negative correlations if analyzed directly; CLR maps them to $\mathbb{R}^{d-1}$ where standard linear and causal inference tools apply.
+
+\textbf{Stage 2: Predictive layer and invariance-based candidate filtering} (Months 3--6; Ma lead, Asiaee). We fine-tune TabPFN v2\citep{hollmann2025tabpfn} on the benchmark, using the three feature layers of Stage~1 as input and the WGCNA metabolite modules as targets. TabPFN's in-context learning architecture is particularly suited to environmental microbiome studies ($n\!\sim\!54$ to $318$ per study), where standard neural approaches underperform. Baselines (MelonnPan\citep{mallick2019predictive}, MiMeNet\citep{reiman2021mimenet}) are reproduced on the same benchmark. Compositional handling follows Kurtz \emph{et al.}\citep{kurtz2015sparse} and Gloor \emph{et al.}\citep{gloor2017microbiome}.
+
+We then apply \emph{invariant causal prediction} (ICP)\citep{peters2016invariant}, extended to handle latent confounding using our prior methodology~\citep{asiaee2025causaldiscovery,pal2025dagdecoration}. Let $X_S$ denote the sub-vector of community features indexed by $S\subseteq\{1,\dots,d\}$. A feature set $S$ is \emph{invariant} for metabolite module $M$ if its conditional distribution does not change across environments:
+\begin{equation}
+\label{eq:icp}
+P^{e}\!\big(M \mid X_S\big) \;=\; P^{e'}\!\big(M \mid X_S\big)
+\qquad \forall\, e, e'\in\mathcal{E}.
+\end{equation}
+Biologically, invariance says: \emph{in every (genotype, site) stratum, the features in $S$ predict $M$ the same way}. Only sets that contain the true direct microbial drivers of $M$ satisfy this property under standard structural-equation assumptions. The estimated parent set is $\hat S \,=\, \bigcap_{S:\text{ accepted at level }\alpha} S$, which contains the true causal parents with probability at least $1-\alpha$. Environment-specific associations are explicitly rejected.
+
+\textbf{Stage 3: Effect estimation, uncertainty, and transfer} (Months 6--9; Asiaee lead, Ma). For each surviving candidate driver $T$ (a gene or module abundance flagged by ICP), we estimate its partial causal effect $\theta$ on metabolite module $M$, controlling for all other observed context $Z$ (remaining community features, host genotype indicators, site, soil covariates). We use \emph{debiased / orthogonal machine learning}\citep{chernozhukov2018double} under a partially linear specification,
+$M = \theta\,T + g(Z) + \varepsilon$, with $T$ depending on $Z$ via an unknown $m(Z) = \mathbb{E}[T\mid Z]$. Cross-fitted nuisance estimates $\hat g, \hat m$ (we use random forests or gradient boosting) yield the orthogonalized estimator
+\begin{equation}
+\label{eq:dml}
+\hat\theta \;=\; \frac{\sum_i \big(M_i-\hat g(Z_i)\big)\big(T_i-\hat m(Z_i)\big)}{\sum_i \big(T_i-\hat m(Z_i)\big)^2},
+\end{equation}
+which is $\sqrt{n}$-consistent with an analytic confidence interval even when $\hat g$ and $\hat m$ are flexible ML estimators. We treat $Z$ and the treatment $T$ on the same cross-sectional snapshot and \emph{do not} claim a strict pre-treatment temporal ordering: the causal interpretation rests on the combination of ICP-validated invariance and the orthogonality of the Neyman moment (which accommodates mis-specification of $g, m$), not on time ordering. Heterogeneity across host genotypes (for example, does a given gene module drive N-cycling metabolite levels more strongly in one \emph{Populus} clade than another?) is quantified using causal forests\citep{wager2018estimation}, X-learners\citep{kunzel2019metalearners}, and our calibrated-alignment approach for heterogeneous-effect estimation under covariate mismatch~\citep{asiaee2026catealigned,pal2026catedouble}. Sensitivity to unobserved confounding is assessed using our omitted-variable framework~\citep{asiaee2026omitted,asiaee2026sharpbounds}; scale-abstractions across gene, module, and pathway resolutions are handled by our causal-abstraction method~\citep{asiaee2026abstractions}. \emph{Uncertainty calibration under intervention}: for a new community profile $X^*$ representing a compositional intervention (for example, an \emph{in silico} SynCom design), we provide a conformal prediction interval for the resulting metabolite module. Split-conformal intervals\citep{vovk2005algorithmic} on the TabPFN residuals $|M-\hat M|$ are reweighted by an estimated density ratio $w_i$ between the observational training distribution and the interventional target distribution to recover valid coverage; we use our recently developed interventional conformal method~\citep{asiaee2026conformal}:
+\begin{equation}
+\label{eq:conformal}
+\mathcal{C}_\alpha(X^*) \;=\; \big[\,\hat M(X^*) \pm Q_{1-\alpha}\!\big(\{w_i\cdot|M_i-\hat M(X_i)|\}_{i\in\mathcal I_\mathrm{cal}}\big)\,\big],
+\end{equation}
+where $Q_{1-\alpha}(\cdot)$ is the $(1-\alpha)$-quantile and $\mathcal I_\mathrm{cal}$ the calibration index set. \emph{Cross-ecosystem transfer:} the causal-filtered model is evaluated on WHONDRS river-corridor multi-omics (plant rhizosphere transferred to river sediment), a deliberately out-of-distribution target. \emph{Mechanistic triangulation:} top control-point calls are cross-checked against KBase/ModelSEED\citep{henry2010highthroughput,arkin2018kbase} community metabolic models curated by C.~Henry (partner, Argonne); concordance corroborates the data-driven call, and disagreement nominates pathway hypotheses for Phase II experimental testing.
+
+\textbf{Alternatives considered and risk mitigation.} We considered several alternatives at each layer. For representation: ESM2 could be replaced or complemented by the DOE GenomeOcean nucleotide foundation model\citep{wang2025genomeocean}; we will include a GenomeOcean feature ablation if partner infrastructure permits. \emph{For prediction, TabPFN is the primary learner but not a single point of failure}: elastic net, gradient boosting, and MiMeNet are run under identical splits, and the causal-identification layer consumes the best-calibrated predictor selected on the pre-registered out-of-distribution validation criterion (Sec.~6, G1). The contribution of this proposal is the dark-matter-aware causal workflow, not commitment to any single tabular learner. For causal identification: alternatives to ICP include Invariant Risk Minimization (IRM)\citep{arjovsky2019irm} for neural-network-friendly representations, anchor regression for continuous environments, and constraint-based or score-based causal discovery (PC, FCI, GES) for learning the full DAG rather than a parent set per outcome; we will run IRM as a sanity check and report any disagreement. Mechanistic alternatives (flux balance analysis and community metabolic models such as SMETANA, MICOM) provide independent validation rather than a replacement, since GEM-based FBA is available only for the cultured subset of the community; concordance with GEM predictions (via C.~Henry) would strengthen the causal claims. These alternatives give the proposal robust fallback paths at every layer.
+
+\textbf{Direct precedent from the PIs.} The Stage~2--3 causal layer is a direct transfer of \emph{our} active causal-inference program: causal discovery under latent confounding\citep{asiaee2025causaldiscovery,pal2025dagdecoration}, conformal prediction under intervention\citep{asiaee2026conformal}, heterogeneous-effect estimation under covariate mismatch\citep{asiaee2026catealigned,pal2026catedouble}, sensitivity analysis for generalization\citep{asiaee2026omitted,asiaee2026sharpbounds}, causal abstractions\citep{asiaee2026abstractions}, and synthetic-data generation with causal constraints\citep{asiaee2026causalwrap}. Stage~1 benchmark construction and compositional handling build directly on \emph{our} lead-author work in microbiome multi-omics integration\citep{ma2024multiomics}, large-scale cross-cohort meta-analysis\citep{ma2024strainsignatures}, and the MaAsLin2 toolchain for multivariable association in meta-omics\citep{mallick2021maaslin2}. The proposed research is not a methodological pivot but the DOE-mission extension of our established, funded research programs (Asiaee: NIH NHGRI K99/R00 HG011367 and PCORI ME-2023C1-32148; see Appendix~5).
+
+\textbf{Positioning relative to DOE foundation-model programs.} GenomeOcean\citep{wang2025genomeocean} and OPAL\citep{opal2026} are DOE-led foundation-model programs for genome and microbial-engineering data. We explicitly \emph{do not} train a new foundation model. We consume existing foundation-model representations (ESM2, TabPFN, optionally GenomeOcean) and add the layer those programs do not provide: causal identification, distribution-shift-robust prediction, and calibrated interventional uncertainty. This complementarity underlies our partnership with KBase (via C.~Henry), positioning Phase~I outputs to integrate directly with existing DOE infrastructure.
+
+\textbf{Preliminary feasibility (Fig.~\ref{fig:prelim}).} Two preliminary experiments establish the two critical claims. (a) On a high-completeness Bio-Scales MAG (87.3\% complete, 3.4\% contamination), ESM2 embeddings of 906 dark-matter and 906 annotated ORFs show that dark-matter genes cluster preferentially with named-function neighbors in UMAP space; the $k{=}5$ neighborhood coherence over named functions is $0.361$ against a shuffled-label baseline of $0.205$ ($+0.156$; permutation $p{=}0.042$), directly supporting Aim O1. (b) On a synthetic genotype-by-environment benchmark designed to mimic Bio-Scales structure (27 genotypes, 2--10 environments, 3 invariant true gene-to-metabolite edges and 20 environment-specific confounded links), an ICP-style invariant screen recovers all 3 true edges in the top-10 (Spearman correlation: 0 of 3; invariance AUC $= 0.998$ vs Spearman AUC $= 0.700$), directly supporting Aim O2.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth, trim=0 0 0 0, clip]{figures/prelim/taskA/fig_esm2_dark_matter_umap}
+{\scriptsize (a) ESM2 UMAP on Bio-Scales MAG}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth, trim=0 0 0 0, clip]{figures/prelim/taskC/fig_icp_synthetic}
+{\scriptsize (b) ICP vs. correlation on synthetic G\,$\times$\,E}
+\end{minipage}
+\caption{\textbf{Preliminary feasibility.} (a)~Dark-matter genes in a Bio-Scales \emph{Populus} MAG (\texttt{nmdc:sty-11-r2h77870}) cluster with named-function annotated genes in ESM2 embedding space; named-function neighborhood coherence lifts from $0.205$ (shuffled baseline) to $0.361$ (permutation $p{=}0.042$). (b)~On a synthetic 27$\times$2 genotype-by-environment SCM with 50 microbial gene modules and 10 metabolite modules, an ICP-style invariant screen recovers 3/3 true causal edges in top-10 (AUC~0.998) vs 0/3 for Spearman correlation (AUC~0.700); advantage persists as the number of environments grows.}
+\label{fig:prelim}
+\end{figure}
+
+\section*{4. Milestones in the Nine Months}
+
+\begin{wrapfigure}{r}{0.45\linewidth}
+\vspace{-8pt}
+\centering
+\resizebox{\linewidth}{!}{\input{figures/fig2_milestones.tex}}
+\caption{\small Three-stage plan with the month-6 go/no-go decision gate (M2) at the Stage~2/3 boundary.}
+\label{fig:gantt}
+\vspace{-6pt}
+\end{wrapfigure}
+
+\textbf{M1, end Month~3 (Benchmark).} Public release of the harmonized benchmark (Bio-Scales, switchgrass, peatland, EMP500) with three feature layers (taxa, KEGG/Pfam, ESM2) and WGCNA metabolite modules, deposited to Zenodo with a KBase-compatible workflow stub. Feature-layer ablation infrastructure in place.
+
+\textbf{M2, end Month~6 (Predictor and ICP; Decision Gate).} Predictive model (TabPFN v2 with ESM2 inputs) trained and evaluated against MelonnPan and MiMeNet on leave-genotype-out and leave-site-out splits. ICP-based invariant candidate set identified for each metabolite module. Go/no-go decision (Sec.~6) executed on pre-registered metrics before Stage~3 is authorized.
+
+\textbf{M3, end Month~9 (Effects, UQ, and Transfer).} Debiased-ML effect estimates with confidence intervals for top control points; conformal intervals valid under compositional intervention; WHONDRS cross-ecosystem transfer evaluation complete; KBase/ModelSEED triangulation report from C.~Henry; ranked control-point catalogue with SynCom design candidates; Phase~II Letter of Intent with named experimental partners (ORNL-CBI, JBEI, EMSL) prepared.
+
+\section*{5. Data Sources and Models}
+
+\textbf{Data (all public or partner-accessible).} (i)~\textbf{Bio-Scales \emph{Populus}} (NMDC \texttt{nmdc:sty-11-r2h77870}): 27 host genotypes $\times$ 2 sites, paired metagenomes, transcriptomes, metabolomics~\citep{schadt2024populus}. (ii)~\textbf{WHONDRS / River Corridor SFA}: metagenomes, metabolomes, FTICR-MS NOM for sediments (external transfer benchmark). (iii)~\textbf{Baker switchgrass nutrient$\,\times\,$moisture}~\citep{baker2024nutrient}: paired rhizosphere metagenome / metabolome. (iv)~\textbf{EMERGE peatland thaw gradient}~\citep{freirezapata2024microbiome}. (v)~\textbf{EMP500}~\citep{shaffer2022standardized}: multi-omics diversity prior. Access is via NMDC Runtime API, JGI Genome Portal, and standard public repositories. No human-subjects or IRB concerns. Biosafety Level 1 only; no wet-lab component in Phase~I.
+
+\textbf{Models.} ESM2-650M~\citep{lin2023esm} for sequence embeddings. TabPFN v2~\citep{hollmann2025tabpfn} as the primary predictor. Scikit-learn / \texttt{DoubleML} / \texttt{CausalForestDML} for effect estimation; \texttt{InvariantCausalPrediction} (R/Python) for ICP; conformal prediction via split/weighted-exchangeability extensions of~\citep{vovk2005algorithmic}. Baselines: MelonnPan (R package), MiMeNet (Keras). Community metabolic models via KBase / ModelSEED~\citep{henry2010highthroughput,arkin2018kbase}. All software released under OSI-approved open-source licenses; benchmark and trained models deposited in a KBase-compatible form.
+
+\textbf{Compute.} Stage~2 is the binding constraint: ESM2 inference on $\sim$$10^7$ predicted ORFs across the full benchmark (Bio-Scales + WHONDRS + supporting data) requires roughly 2{,}000 GPU-hours on A100-class hardware and $\sim$$10{,}000$ CPU-hours for assembly, annotation, and TabPFN fine-tuning. Requested compute is covered by Vanderbilt ACCRE allocations and optional supplemental Genesis Mission compute.
+
+\section*{6. Decision Gate Metrics (Go/No-Go at Month 6)}
+
+Three quantitative criteria, pre-registered, will be evaluated at month~6. \textbf{All three must pass} for Stage~3 to proceed; failure on any criterion triggers a narrowed Stage~3 scope documented in a written pivot plan.
+
+\begin{enumerate}[leftmargin=1.2em,topsep=1pt,itemsep=1pt]
+  \item[\textbf{G1.}] \textbf{Pre-registered out-of-distribution metabolite-module prediction test.} On Bio-Scales leave-site-out splits, we compare the full dark-matter-aware feature stack (taxa/MAG abundance + KEGG/Pfam/COG + ESM2 ORF embeddings) against MelonnPan and MiMeNet using held-out Spearman correlation on pre-specified metabolite modules. Passing G1 requires mean paired-bootstrap lift $\Delta\rho \geq 0.05$ over the strongest baseline with $p<0.05$. Win rate across modules is reported as a secondary robustness statistic, not as an alternative pass criterion. If G1 fails, we retain the best-calibrated predictor for downstream uncertainty analysis and treat Phase~II prospective validation as no-go unless G2 and G3 independently pass.
+  \item[\textbf{G2.}] \textbf{Dark-matter features contribute measurable AI advantage.} Ablation: removing ESM2 dark-matter features degrades leave-site-out Spearman by $\geq 0.05$ absolute relative to the full model. This is the concrete operationalization of ``AI unlocks genetic dark matter.''
+  \item[\textbf{G3.}] \textbf{ICP identifies a non-trivial, stable candidate set.} At least $K\!\geq\!10$ gene modules are identified as invariant predictors of at least one metabolite module across the full (genotype, site) grid, with ICP-level-$\alpha$ $= 0.05$ and a bootstrap stability score $\geq 0.7$ (proportion of resamples in which the module is retained).
+\end{enumerate}
+
+\textbf{Scaling signal (supplementary).} We report a learning-curve metric: slope of held-out Spearman vs. log(training-study count). A positive, monotone slope indicates that the framework scales with DOE's growing public data, a signal of transformative capacity rather than saturation.
+
+\textbf{What Phase~II does with Phase~I outputs.} Phase~II (with added experimental partners at ORNL-CBI, JBEI, EMSL) tests the top-ranked control points in EcoFAB-2.0-type controlled-environment systems\citep{novak2024brachypodium}, isotope-tracer ($^{15}$N) experiments for N-cycling calls, and field trials on DOE bioenergy-feedstock common gardens. Phase~II thus closes the loop that Phase~I opens, converting AI-identified, uncertainty-calibrated control points into experimentally validated interventions on DOE-relevant plant-microbe systems.
+
+% =============================================================================
+% APPENDIX 1: BIBLIOGRAPHY / REFERENCES (does NOT count against 5-page limit)
+% =============================================================================
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{bib/references}
+
+% =============================================================================
+% APPENDIX 2: FACILITIES & OTHER RESOURCES
+% =============================================================================
+\clearpage
+\input{appendices/facilities}
+
+% =============================================================================
+% APPENDIX 3: EQUIPMENT
+% =============================================================================
+\clearpage
+\input{appendices/equipment}
+
+% =============================================================================
+% APPENDIX 5: SYNERGISTIC ACTIVITIES
+% =============================================================================
+\clearpage
+\input{appendices/synergistic_asiaee}
+\clearpage
+\input{appendices/synergistic_ma}
+
+% =============================================================================
+% APPENDIX 6: FOREIGN CONNECTIONS
+% =============================================================================
+\clearpage
+\input{appendices/foreign_connections}
+
+% =============================================================================
+% APPENDIX 7: LETTERS (commitment + collaboration)
+% =============================================================================
+\clearpage
+\input{appendices/letters}
+
+\end{document}

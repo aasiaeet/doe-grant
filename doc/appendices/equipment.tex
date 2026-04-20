@@ -1,0 +1,8 @@
+% =============================================================================
+% Appendix 3: Equipment
+% Page limit: 0.5 page MAX
+% =============================================================================
+
+\section*{Appendix 3. Equipment}
+
+Phase~I requires no wet-lab equipment. Compute needs are covered initially by Vanderbilt ACCRE (see Appendix~2) and are augmented by a dedicated on-premises GPU server budgeted in this application for rapid iteration on time-critical ESM2 inference and TabPFN fine-tuning workloads (shared ACCRE queues produce variable latency during the nine-month timeline). \textbf{Proposed acquisition (target: $\sim$\$50K; Month~1):} a single-chassis GPU workstation with two NVIDIA H100 or L40S GPUs (80~GB each), a dual-socket AMD EPYC / Intel Xeon platform (64--128 physical cores), 1~TB DDR5 ECC RAM, 4~TB NVMe scratch (PCIe Gen4/5), and 100~TB of nearline storage (NVMe + SATA tier). This matches the compute profile required to run ESM2-650M inference over the full benchmark ORF set in days rather than weeks, to fine-tune TabPFN v2 without queueing delay, and to host local Jupyter sessions for two PIs and one trainee. The workstation will be housed in the VUMC Biostatistics compute room behind the VUMC perimeter firewall with standard backup and power protection. Standard office equipment (workstations, displays, printers) for both PIs and the funded trainee is available and adequate at VUMC; no additional purchases required.

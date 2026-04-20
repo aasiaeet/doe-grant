@@ -1,0 +1,78 @@
+% Figure 1: Causal-Predictive Pipeline Architecture (revised)
+% - Removed confusing gray inter-column labels.
+% - TabPFN and metabolite-modules merged into a single predictive box
+%   (no broken stacked-box arrow).
+
+\begin{tikzpicture}[
+  font=\small\sffamily,
+  layer/.style={rectangle, rounded corners=3pt, minimum height=0.9cm, minimum width=2.5cm,
+                draw=black!70, thick, align=center, inner sep=3pt},
+  data/.style={layer, fill=blue!8,  text=blue!50!black},
+  feat/.style={layer, fill=green!8, text=green!30!black},
+  pred/.style={layer, fill=orange!10, text=orange!60!black},
+  caus/.style={layer, fill=red!8,   text=red!50!black},
+  outbox/.style ={layer, fill=purple!10, text=purple!50!black, very thick},
+  arr/.style={-{Stealth[length=5pt]}, thick, black!60},
+  annot/.style={font=\scriptsize\sffamily, text=black!60, align=center}
+]
+
+% --- Column 1: DATA ---
+\node[data] (bs) at (0,1.0) {Bio-Scales\\\scriptsize 27 gen. $\times$ 2 sites};
+\node[data] (wh) at (0,0.0) {WHONDRS\\\scriptsize river corridor};
+\node[data] (aux) at (0,-1.0) {switchgrass,\\\scriptsize EMERGE, EMP500};
+
+% --- Column 2: FEATURE LAYERS ---
+\node[feat] (tax)  at (3.2, 1.2) {taxa (MAGs)};
+\node[feat] (kegg) at (3.2, 0.2) {KEGG/Pfam};
+\node[feat] (esm)  at (3.2,-0.8) {\textbf{ESM2} embeds.\\\scriptsize dark matter};
+
+% --- Column 3: PREDICTIVE MODEL (single box, no broken arrow) ---
+\node[pred, minimum height=2.6cm] (tab) at (6.6, 0.2)
+  {\textbf{TabPFN v2}\\[1pt]
+   \scriptsize small-sample\\\scriptsize foundation model\\[3pt]
+   \scriptsize $\downarrow$ predicts\\[2pt]
+   \scriptsize \emph{metabolite-module}\\\scriptsize \emph{eigengenes (WGCNA)}};
+
+% --- Column 4: CAUSAL LAYER ---
+\node[caus] (icp) at (9.8, 1.2) {ICP\\\scriptsize invariance};
+\node[caus] (dml) at (9.8, 0.2) {Double ML\\\scriptsize effect size};
+\node[caus] (cf)  at (9.8,-0.8) {Conformal\\\scriptsize under $do(\cdot)$};
+
+% --- Column 5: OUTPUT ---
+\node[outbox] (cp) at (13.0, 0.2) {\textbf{Causal}\\\textbf{Control}\\\textbf{Points}\\\scriptsize ranked, UQ-cal.};
+
+% --- Arrows: data -> features ---
+\draw[arr] (bs.east)  -- (tax.west);
+\draw[arr] (bs.east)  -- (kegg.west);
+\draw[arr] (bs.east)  -- (esm.west);
+\draw[arr] (wh.east)  -- (tax.west);
+\draw[arr] (wh.east)  -- (kegg.west);
+\draw[arr] (wh.east)  -- (esm.west);
+\draw[arr, dashed] (aux.east) -- (esm.west);
+
+% --- Arrows: features -> predictor ---
+\draw[arr] (tax.east)  -- (tab.west);
+\draw[arr] (kegg.east) -- (tab.west);
+\draw[arr] (esm.east)  -- (tab.west);
+
+% --- Arrows: predictor -> causal ---
+\draw[arr] (tab.east) -- (icp.west);
+\draw[arr] (tab.east) -- (dml.west);
+\draw[arr] (tab.east) -- (cf.west);
+
+% --- Arrows: causal -> output ---
+\draw[arr, very thick] (icp.east) -- (cp.west);
+\draw[arr, very thick] (dml.east) -- (cp.west);
+\draw[arr, very thick] (cf.east)  -- (cp.west);
+
+% --- Bottom annotation: partner ---
+\node[annot] at (6.6,-2.0) {Partner: \textbf{Chris Henry (Argonne / KBase)} --- ModelSEED mechanistic triangulation};
+
+% --- Top annotations: column labels ---
+\node[annot] at (0,   2.1) {\textbf{DOE data}};
+\node[annot] at (3.2, 2.1) {\textbf{function-aware}\\\textbf{representation}};
+\node[annot] at (6.6, 2.1) {\textbf{predictive}};
+\node[annot] at (9.8, 2.1) {\textbf{causal + UQ}};
+\node[annot] at (13.0,2.1) {\textbf{AI advantage}};
+
+\end{tikzpicture}

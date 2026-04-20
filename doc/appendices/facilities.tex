@@ -1,0 +1,25 @@
+% =============================================================================
+% Appendix 2: Facilities & Other Resources
+% Page limit: 1 page MAX
+% Adapted from Asiaee lab Facilities template; VUMC Department of Biostatistics
+% =============================================================================
+
+\section*{Appendix 2. Facilities and Other Resources}
+
+\textbf{Vanderbilt University Medical Center (Lead Institution).}
+Vanderbilt University Medical Center (VUMC) is an academic institution that supports basic science, clinical research, and personalized medicine, with extensive research facilities, University Core facilities, and ongoing infrastructure expansion. All of Vanderbilt's research facilities are located on the medical-school campus, and investigators have ready access to faculty across divisions and departments. Vanderbilt is nationally recognized for the ease with which collaborative research efforts are established.
+
+\textbf{Department of Biostatistics (Yu Shyr, PhD, Chair).}
+Both PIs (Siyuan Ma, Lead; Amir Asiaee, Co-PI) are faculty in the VUMC Department of Biostatistics, which currently has 46 primary faculty, 39 staff data scientists, 15 IT staff, and thriving graduate training programs. Faculty are independent researchers in biostatistics methodology who collaborate extensively across VUMC, with active programs in machine learning, artificial intelligence, causal inference, high-dimensional statistics, and multi-omics analysis. The department emphasizes thematic long-term collaborations that advance medical science and supports early-stage investigators with protected time, intramural methodologic research grants, and an active weekly seminar series. The main departmental office suite at 2525 West End Avenue provides individual offices, three conference rooms, and secure shared facilities; a second suite in the Preston Research Building co-locates with clinical research facilities. A dedicated 15-person IT team supports programming, database, web-application, and high-performance-computing needs across faculty.
+
+\textbf{Center for Computational and Systems Biology (CCSB; Ken S.~Lau, PhD, Director).}
+Both PIs are faculty affiliates of Vanderbilt's Center for Computational and Systems Biology, launched in January 2025 as a transinstitutional center spanning VU Basic Sciences, VUMC, and the College of Connected Computing. CCSB ``seeks to reinvent the concept of `team science' by creating a truly collaborative environment for computational scientists, cell biologists, and tissue engineers'' (https://www.vanderbilt.edu/computational-biology/). The center hosts the Vanderbilt Symposium on AI, Spatial \& Systems Biology and a CCSB seminar series, and provides an institutional home for cross-disciplinary microbiome, causal-inference, and multi-omics projects such as this one.
+
+\textbf{Computing: Vanderbilt ACCRE.}
+Both PIs have active allocations on Vanderbilt's \emph{Advanced Computing Center for Research and Education} (ACCRE), Vanderbilt's central HPC facility. ACCRE provides roughly 10{,}000 CPU cores (Intel Xeon and AMD EPYC, InfiniBand-interconnected), NVIDIA A100 (80~GB) and H100 GPU nodes sufficient for the $\sim$2{,}000 GPU-hours of ESM2 inference required by this project, multi-petabyte Lustre and ZFS parallel file systems, SLURM scheduling with Jupyter and long-running batch support, and a centrally maintained software stack (Python/PyTorch/HuggingFace, R/Bioconductor, Prodigal, HMMER, MetaPhlAn, DIAMOND, mmseqs2). ACCRE fully covers Phase~I requirements; additional on-premises compute described in Appendix~3 will accelerate iteration for time-critical ESM2 and TabPFN workloads.
+
+\textbf{Partner facility: Argonne National Laboratory.}
+Dr.\ Christopher S.\ Henry and the KBase team at Argonne contribute KBase workflow and data-resource access, ModelSEED community metabolic-model curation, and scientific consultation through a modest subaward. Argonne's Laboratory Computing Resource Center provides HPC backup if needed.
+
+\textbf{Data resources.}
+Primary Bio-Scales \emph{Populus} data is accessible via the NMDC Data Portal API (\texttt{nmdc:sty-11-r2h77870}); secondary River Corridor / WHONDRS data is accessible via NMDC and ESS-DIVE; supporting datasets (Baker switchgrass, EMERGE peatland, EMP500) are publicly available through NMDC, MG-RAST, and authors' supplementary releases. No data-access barriers are anticipated. No human-subjects / IRB concerns apply; no wet-lab component in Phase~I.

@@ -1,0 +1,68 @@
+% Figure 2: SCM / variable annotation for Section 3 (Methods).
+% E (env/context) on top; X (predictors) -- predict --> M (targets) in the middle row;
+% U (latent confounders) on the bottom. T is one coordinate of X, drawn as a
+% red circle just outside X's south-east corner with an explicit "T in X" label.
+
+\begin{tikzpicture}[
+  font=\normalsize\sffamily,
+  node distance=0.35cm,
+  latent/.style={circle, draw=gray!70, dashed, fill=gray!8, thick, minimum size=1.3cm, inner sep=1pt, align=center, font=\normalsize},
+  env/.style={rectangle, rounded corners=2pt, draw=black!75, fill=yellow!22, very thick, minimum height=1.0cm, minimum width=6.0cm, inner sep=4pt, align=center, font=\normalsize},
+  xbox/.style={rectangle, rounded corners=3pt, draw=blue!60!black, fill=blue!10, very thick, minimum height=2.6cm, minimum width=4.8cm, align=center, inner sep=5pt, text=blue!50!black, font=\normalsize},
+  tcirc/.style={circle, draw=red!70!black, fill=red!18, very thick, minimum size=0.9cm, inner sep=0pt, align=center, text=red!55!black, font=\normalsize\bfseries},
+  m/.style={rectangle, rounded corners=2pt, draw=green!50!black, fill=green!15, very thick, minimum height=2.6cm, minimum width=3.8cm, align=center, inner sep=5pt, text=green!35!black, font=\normalsize},
+  arr/.style={-{Stealth[length=7pt]}, thick, black!70},
+  darr/.style={-{Stealth[length=7pt]}, thick, gray!70, dashed},
+  redarr/.style={-{Stealth[length=8pt]}, very thick, red!65!black},
+  lbl/.style={font=\normalsize\sffamily, text=black!75, align=center, inner sep=1pt}
+]
+
+% --- Layout coordinates ---
+\def\xX{0}
+\def\xM{8.0}
+\def\midx{4.0}
+\def\yMid{0}
+\def\yE{2.9}
+\def\yU{-3.2}
+
+% --- E (observed environment + context) on TOP, centered ---
+\node[env] (E) at (\midx, \yE) {\textbf{$E,Z$: observed environment / context} \\ \small genotype $\times$ site (54 cells), soil, covariates};
+
+% --- U (latent confounders) on BOTTOM, centered ---
+\node[latent] (U) at (\midx, \yU) {$U$\\\small latent};
+
+% --- X (predictor block) on LEFT ---
+\node[xbox] (X) at (\xX, \yMid) {
+  \textbf{$X$: community features} \\[3pt]
+  \small taxa / MAG abundances\\
+  \small KEGG/Pfam annotated genes\\
+  \small \textcolor{red!50!black}{\textbf{ESM2 embed.\ (dark matter)}}\\[3pt]
+  \small $d \sim 10^3\text{--}10^4$ dims};
+
+% --- T circle straddles X's south-east corner: half inside X (subset-of-X),
+%     half outside, positioned low enough to avoid covering X's text. ---
+\node[tcirc] (T) at ($(X.south east)+(-0.15,-0.1)$) {$T$};
+
+% --- M (target outcome) on RIGHT ---
+\node[m] (M) at (\xM, \yMid) {
+  \textbf{$M$: metabolite}\\\textbf{modules}\\[3pt]
+  \small 20--50 WGCNA\\\small eigengenes\\[3pt]
+  \small \emph{the targets}};
+
+% --- Main "predict" arrow: X -> M ---
+\draw[arr, line width=1.2pt] (X.east) -- (M.west)
+  node[midway, above, lbl] {\textbf{predict} $P(M\mid X)$};
+
+% --- Red T -> M (causal target theta) ---
+\draw[redarr] (T.east) to[bend right=12]
+  node[pos=0.55, above, lbl, text=red!60!black] {\bfseries $\theta$ (causal target)} (M.south west);
+
+% --- E -> X and E -> M ---
+\draw[arr] (E.south west) -- (X.north);
+\draw[arr] (E.south east) -- (M.north);
+
+% --- U -> X and U -> M ---
+\draw[darr] (U.north west) -- (X.south);
+\draw[darr] (U.north east) -- (M.south);
+
+\end{tikzpicture}

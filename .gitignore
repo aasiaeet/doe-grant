@@ -1,0 +1,47 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*-blx.bib
+*.bcf
+
+# Editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python build noise
+__pycache__/
+*.pyc
+*.pyo
+
+# Local scratch / rendered previews
+/tmp/
+proposal.pdf.bak
+
+# Preliminary-experiment caches and raw data (do not ship via git)
+doc/figures/prelim/*/cache/
+doc/figures/prelim/*/data/raw/
+doc/figures/prelim/*/data/external/
+**/models--*/
+*.npy
+*.pkl
+*.pt
+*.bin
+*.safetensors

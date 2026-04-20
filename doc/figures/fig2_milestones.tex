@@ -1,0 +1,54 @@
+% Figure 2: Compact 3-stage milestones figure (for wrapfig placement in Sec. 4)
+% Stage labels are INSIDE the bars. Milestones are diamonds + small labels.
+% 9-month grid; each stage spans exactly 3 months.
+
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  x=0.55cm, y=0.55cm,
+  monthlab/.style={font=\tiny\sffamily, text=black!65},
+  qlab/.style={font=\tiny\sffamily\bfseries, text=black!55},
+  bar/.style={rectangle, rounded corners=1.5pt, thick, inner sep=0pt, outer sep=0pt,
+              minimum height=0.65cm, align=center},
+  s1/.style={bar, draw=blue!70!black,   fill=blue!18,   text=blue!55!black},
+  s2/.style={bar, draw=orange!70!black, fill=orange!22, text=orange!65!black},
+  s3/.style={bar, draw=red!70!black,    fill=red!18,    text=red!55!black},
+  stagelbl/.style={font=\tiny\sffamily\bfseries, inner sep=1pt},
+  mil/.style={diamond, draw=black, thick, fill=yellow!85!orange, minimum size=6pt, inner sep=0pt},
+  milred/.style={diamond, draw=black, very thick, fill=red!80!orange, minimum size=8pt, inner sep=0pt},
+  millab/.style={font=\tiny\sffamily\bfseries, inner sep=1pt, text=black!75}
+]
+
+% --- Top: quarter labels ---
+\node[qlab] at (1.5, 4.15) {2026 Q3};
+\node[qlab] at (4.5, 4.15) {2026 Q4};
+\node[qlab] at (7.5, 4.15) {2027 Q1};
+
+% --- Month grid lines ---
+\foreach \m in {0,1,...,9} {
+  \draw[gray!25, thin] (\m, -0.45) -- (\m, 3.9);
+}
+\draw[gray!55, thin] (0,-0.1) -- (9,-0.1);
+
+% --- Stage bars (each spans exactly 3 months) ---
+\node[s1, minimum width=1.65cm, anchor=south west] (S1) at (0, 2.8)
+  {\scriptsize\textbf{Stage 1}\\[-1pt]\tiny Benchmark};
+\node[s2, minimum width=1.65cm, anchor=south west] (S2) at (3, 1.65)
+  {\scriptsize\textbf{Stage 2}\\[-1pt]\tiny Prediction + ICP};
+\node[s3, minimum width=1.65cm, anchor=south west] (S3) at (6, 0.50)
+  {\scriptsize\textbf{Stage 3}\\[-1pt]\tiny Transfer + UQ};
+
+% --- Milestones at the end of each stage ---
+\node[mil]    (mil1) at (3, 3.45) {};
+\node[milred] (mil2) at (6, 2.30) {};
+\node[mil]    (mil3) at (9, 1.15) {};
+
+\node[millab, anchor=south west] at (3.15, 3.25) {M1};
+\node[millab, anchor=south west, text=red!70!black] at (6.15, 2.10) {M2: go/no-go};
+\node[millab, anchor=south east] at (8.85, 0.95) {M3};
+
+% --- Month labels M1..M9 at bottom ---
+\foreach \m [count=\i from 0] in {1,2,3,4,5,6,7,8,9} {
+  \node[monthlab] at (\i+0.5, -0.65) {M\m};
+}
+
+\end{tikzpicture}
